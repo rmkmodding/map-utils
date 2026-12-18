@@ -290,7 +290,7 @@ void OnGPSPathChanged_Hook(void* aThis, uint32_t aType, void* aPathData)
 
 // MapUtils_SetNavPathHidden(hidden: Bool) - master toggle for all routes.
 void SetNavPathHidden(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFrame,
-                      void* aOut, int64_t a4)
+                      void* aOut, const RED4ext::rtti::IType* a4)
 {
     RED4EXT_UNUSED_PARAMETER(aContext);
     RED4EXT_UNUSED_PARAMETER(aOut);
@@ -306,7 +306,7 @@ void SetNavPathHidden(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFra
 
 // MapUtils_SetNavPathTypeHidden(type: Int32, hidden: Bool) - per-route toggle.
 void SetNavPathTypeHidden(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFrame,
-                          void* aOut, int64_t a4)
+                          void* aOut, const RED4ext::rtti::IType* a4)
 {
     RED4EXT_UNUSED_PARAMETER(aContext);
     RED4EXT_UNUSED_PARAMETER(aOut);
@@ -330,7 +330,7 @@ void SetNavPathTypeHidden(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* 
 
 // MapUtils_IsNavPathHidden() -> Bool - true if any route is currently hidden.
 void IsNavPathHidden(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFrame,
-                     bool* aOut, int64_t a4)
+                     bool* aOut, const RED4ext::rtti::IType* a4)
 {
     RED4EXT_UNUSED_PARAMETER(aContext);
     RED4EXT_UNUSED_PARAMETER(a4);
@@ -345,7 +345,7 @@ void IsNavPathHidden(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFram
 // from Redscript OnInitialize (world map and minimap) so the per-frame updater can
 // hide the line from first build - their initial line bypasses our hooks.
 void RegisterNavPathContainer(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFrame,
-                              void* aOut, int64_t a4)
+                              void* aOut, const RED4ext::rtti::IType* a4)
 {
     RED4EXT_UNUSED_PARAMETER(aOut);
     RED4EXT_UNUSED_PARAMETER(a4);

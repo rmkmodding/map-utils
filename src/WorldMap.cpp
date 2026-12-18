@@ -77,7 +77,7 @@ bool TryDirectAccess(RED4ext::IScriptable* aController, RED4ext::Vector3* aOut) 
 // (0,0,0) on failure. Reads the entTargetPointComponent in the controller's map
 // entity.
 void GetWorldMapCameraPos(RED4ext::IScriptable* aContext, RED4ext::CStackFrame* aFrame,
-                          RED4ext::Vector3* aOut, int64_t a4)
+                          RED4ext::Vector3* aOut, const RED4ext::rtti::IType* a4)
 {
     RED4EXT_UNUSED_PARAMETER(a4);
 

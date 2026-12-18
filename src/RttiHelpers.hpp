@@ -24,7 +24,7 @@ struct Param
 // Register a global native function (isNative + isStatic). Optionally give it
 // parameters and a return type.
 template<typename T>
-void GlobalFn(const char* aName, RED4ext::ScriptingFunction_t<T> aFunc,
+void GlobalFn(const char* aName, RED4ext::NativeFunction<T> aFunc,
               std::initializer_list<Param> aParams = {}, const char* aReturnType = nullptr)
 {
     auto* func  = RED4ext::CGlobalFunction::Create(aName, aName, aFunc);
@@ -39,7 +39,7 @@ void GlobalFn(const char* aName, RED4ext::ScriptingFunction_t<T> aFunc,
 // Register a native method on an existing class. Returns false (registering
 // nothing) if the class is not present in the RTTI system, so callers can log.
 template<typename T>
-bool ClassFn(const char* aClassName, const char* aName, RED4ext::ScriptingFunction_t<T> aFunc,
+bool ClassFn(const char* aClassName, const char* aName, RED4ext::NativeFunction<T> aFunc,
              std::initializer_list<Param> aParams = {}, const char* aReturnType = nullptr)
 {
     auto* cls = RED4ext::CRTTISystem::Get()->GetClass(aClassName);
