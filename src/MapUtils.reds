@@ -3,9 +3,9 @@
 @addMethod(inkWorldMapPreviewGameController)
 public native func MapUtils_GetWorldMapCameraPos() -> Vector3
 
-// GPS route line visibility on both the world map and minimap. Suppresses
-// OnGPSPathChanged and force-hides the line widgets each frame. Quest tracking is
-// unaffected.
+// GPS route line visibility on both the world map and minimap. Hides the line
+// widgets after each OnGPSPathChanged and again every frame; the route itself
+// still updates, so quest tracking and other mods that read it are unaffected.
 
 // Hide or show all GPS route lines.
 public native func MapUtils_SetNavPathHidden(hidden: Bool) -> Void

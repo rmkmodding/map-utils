@@ -273,17 +273,21 @@ void OnGPSPathChanged_Hook(void* aThis, uint32_t aType, void* aPathData)
     if (controller)
         RegisterContainer(controller);
 
+    if (OnGPSPathChanged_Original)
+        OnGPSPathChanged_Original(aThis, aType, aPathData);
+
     // Only the low byte of the route enum is meaningful.
     const uint32_t type = aType & 0xFFu;
     const uint32_t mask = g_hideMask.load();
     const bool     suppress = (type < 32) && (mask & (1u << type)) != 0;
 
-    // Skip the original so the line widget gets no geometry.
-    if (suppress)
+    if (!controller || !suppress)
         return;
 
-    if (OnGPSPathChanged_Original)
-        OnGPSPathChanged_Original(aThis, aType, aPathData);
+    // Re-hide now so the rebuilt line never shows for a frame.
+    std::lock_guard<std::mutex> lock(g_trackedMutex);
+    if (auto* container = AsContainerController(controller))
+        HideContainerWidgets(container, 1u << type);
 }
 
 // Native function implementations
